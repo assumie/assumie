@@ -23,7 +23,7 @@ OUT = ROOT / "assets" / "profile"
 ICONS = json.loads((HERE / "icons.json").read_text())
 
 NAME = ("Esther Lee", "Qian Hui")
-LINE = ("Year 3 IT student at UTeM.", "I build web apps and automate", "the boring parts.")
+LINE = ("Year 3 IT degree student.", "I build web apps and automate", "the boring parts.")
 EMAIL = "leeqianhui938@gmail.com"
 
 DATA = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
@@ -181,7 +181,7 @@ def write_readme():
   {link("https://www.linkedin.com/in/esther0401/", pic("btn-linkedin", "LinkedIn", "124"))}
 </p>
 
-<p>Hi, I’m Esther. I study software development at UTeM and enjoy making useful things, trying out ideas, and learning as I go.<br>
+<p>Hi, I’m Esther. I’m studying for a degree in IT and enjoy making useful things, trying out ideas, and learning as I go.<br>
 我喜欢把日常的小问题变成简单、实用，也有一点自己风格的作品。</p>
 
 {pic("head-built", "What I've built")}

@@ -4,7 +4,7 @@ from skillmap import text, width
 
 LINES = [  # (is_command, text)
     (True, "whoami"),
-    (False, "esther lee qian hui, IT student @ UTeM, year 3"),
+    (False, "esther lee qian hui, IT degree student, year 3"),
     (True, "cat goal.txt"),
     (False, "AI engineer"),
     (True, "ls building/"),
@@ -22,7 +22,7 @@ def build(t, name, line):
     X, Y, TW, TH = 470, 44, 490, 342
     o.append(f'<clipPath id="term"><rect x="{X}" y="{Y}" width="{TW}" height="{TH}" rx="16"/></clipPath>')
     o.append(f'<rect x="{X}" y="{Y}" width="{TW}" height="{TH}" rx="16" fill="{term_bg}" stroke="{t["line"]}"/>')
-    o.append(text("esther@utem: ~", X + 22, Y + 32, "mono", 14, dim))
+    o.append(text("esther@dev: ~", X + 22, Y + 32, "mono", 14, dim))
     o.append(f'<line x1="{X}" y1="{Y + 48}" x2="{X + TW}" y2="{Y + 48}" stroke="#21262D"/>')
     css, body = [], []
     t_now, y = 0.6, Y + 86

@@ -1,11 +1,11 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg"><img src="assets/profile/hero-light.svg" alt="Esther Lee Qian Hui. Year 3 IT student at UTeM. I build web apps and automate the boring parts."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg"><img src="assets/profile/hero-light.svg" alt="Esther Lee Qian Hui. Year 3 IT degree student. I build web apps and automate the boring parts."></picture>
 
 <p>
   <a href="mailto:leeqianhui938@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-email-dark.png"><img src="assets/profile/btn-email-light.png" alt="Email me" width="150"></picture></a>
   <a href="https://www.linkedin.com/in/esther0401/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-linkedin-dark.png"><img src="assets/profile/btn-linkedin-light.png" alt="LinkedIn" width="124"></picture></a>
 </p>
 
-<p>Hi, I’m Esther. I study software development at UTeM and enjoy making useful things, trying out ideas, and learning as I go.<br>
+<p>Hi, I’m Esther. I’m studying for a degree in IT and enjoy making useful things, trying out ideas, and learning as I go.<br>
 我喜欢把日常的小问题变成简单、实用，也有一点自己风格的作品。</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/head-built-dark.png"><img src="assets/profile/head-built-light.png" alt="What I've built"></picture>
