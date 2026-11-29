@@ -23,7 +23,7 @@ OUT = ROOT / "assets" / "profile"
 ICONS = json.loads((HERE / "icons.json").read_text())
 
 NAME = ("Esther Lee", "Qian Hui")
-LINE = ("Year 3 IT student at UTeM,", "heading for AI engineering.")
+LINE = ("Year 3 IT student at UTeM.", "I build web apps and automate", "the boring parts.")
 EMAIL = "leeqianhui938@gmail.com"
 
 DATA = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))

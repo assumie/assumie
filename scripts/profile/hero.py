@@ -17,8 +17,8 @@ def build(t, name, line):
     W, H = 1000, 430
     term_bg, term_ink, prompt, dim, ok = "#0B0F14", "#E6EDF3", "#7EE787", "#8B949E", "#79C0FF"
     o = [f'<rect width="{W}" height="{H}" rx="24" fill="{t["sunk"]}"/>',
-         text(name[0], 40, 170, 700, 66, t["ink"]), text(name[1], 40, 240, 700, 66, t["ink"]),
-         text(line[0], 42, 300, 400, 24, t["ink2"]), text(line[1], 42, 334, 400, 24, t["ink2"])]
+         text(name[0], 40, 150, 700, 66, t["ink"]), text(name[1], 40, 220, 700, 66, t["ink"]),
+         *[text(l, 42, 282 + i * 34, 400, 24, t["ink2"]) for i, l in enumerate(line)]]
     X, Y, TW, TH = 470, 44, 490, 342
     o.append(f'<clipPath id="term"><rect x="{X}" y="{Y}" width="{TW}" height="{TH}" rx="16"/></clipPath>')
     o.append(f'<rect x="{X}" y="{Y}" width="{TW}" height="{TH}" rx="16" fill="{term_bg}" stroke="{t["line"]}"/>')

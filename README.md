@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg"><img src="assets/profile/hero-light.svg" alt="Esther Lee Qian Hui. Year 3 IT student at UTeM, heading for AI engineering."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg"><img src="assets/profile/hero-light.svg" alt="Esther Lee Qian Hui. Year 3 IT student at UTeM. I build web apps and automate the boring parts."></picture>
 
 <p>
   <a href="mailto:leeqianhui938@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-email-dark.png"><img src="assets/profile/btn-email-light.png" alt="Email me" width="150"></picture></a>
