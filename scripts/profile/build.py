@@ -1,4 +1,7 @@
-"""Build the profile README pictures (light + dark) from HTML with Playwright.
+"""Build the profile README (pictures + README.md) from scripts/profile/projects.json.
+
+To add a project: put its screenshot in scripts/profile/shots/, add an entry to
+projects.json (tools use the keys in LABEL below), then run this script.
 
 Run from the repo root:
     pip install playwright pillow && playwright install chromium
@@ -6,9 +9,11 @@ Run from the repo root:
 Writes assets/profile/*.png at 2x. Edit PROJECTS below, then re-run.
 Tech logos: Simple Icons (CC0). Fonts: Geist (SIL Open Font License).
 """
-import asyncio, json
+import asyncio, json, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skillmap as skillmap_svg
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -19,17 +24,11 @@ NAME = ("Esther Lee", "Qian Hui")
 LINE = ("Year 3 IT student at UTeM,", "heading for AI engineering.")
 EMAIL = "leeqianhui938@gmail.com"
 
-# id, name, screenshot (in shots/ or None), one line, tools, building now?, link
-PROJECTS = [
-    ("ecotech", "EcoTech", "ecotech-screen-1", "Asset maintenance scheduling", ["python", "flask", "mysql", "html"], True, None),
-    ("classops", "ClassOps", "classops-screen-1", "Live class dashboard", ["sheets", "pabbly", "calendar"], True, None),
-    ("learnquest", "LearnQuest", "learnquest-cover", "English game for kids", ["html", "css", "js", "speech"], False, "https://github.com/assumie/learnquest"),
-    ("forma", "Forma Storefront", "forma-screen-1", "Online shop demo in ringgit", ["html", "css", "js"], False, "https://github.com/assumie/forma-storefront"),
-    ("aero-glide", "Aero Glide", "aero-glide-cover", "3D sneaker you can rotate", ["three", "webgl", "js", "node"], False, "https://github.com/assumie/aero-glide"),
-    ("exs-pmj", "eXS-PMJ", "exs-pmj-screen-1", "Alumni portal, diploma final-year project", ["php", "bootstrap", "jquery", "xampp"], False, None),
-    ("iwms", "Intelligent Workflow", None, "Task manager", ["cpp", "mysql"], False, "https://github.com/assumie/iwms-cpp-mysql"),
-]
-HERO_SHOTS = ["aero-glide-cover", "ecotech-screen-1", "learnquest-cover"]
+DATA = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
+# Each project: (id, name, screenshot, one line, tools, building now?, link). Edit projects.json, not this file.
+PROJECTS = [(p["id"], p["name"], p.get("screenshot"), p["line"], p["tools"], p.get("building_now", False), p.get("link"))
+            for p in DATA["projects"]]
+HERO_SHOTS = DATA["hero_shots"]
 LABEL = {"python": "Python", "flask": "Flask", "mysql": "MySQL", "html": "HTML", "css": "CSS", "js": "JavaScript", "sheets": "Google Sheets",
          "calendar": "Google Calendar", "three": "Three.js", "webgl": "WebGL", "node": "Node.js", "php": "PHP", "bootstrap": "Bootstrap",
          "jquery": "jQuery", "cpp": "C++", "pabbly": "Pabbly Connect", "speech": "Web Speech API", "xampp": "XAMPP"}
@@ -90,6 +89,12 @@ def head(t, title, note=""):
     return f'<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 4px 6px"><span style="font:700 32px Geist;letter-spacing:-.02em">{title}</span>{n}</div>'
 
 
+def building_note():
+    n = sum(1 for p in PROJECTS if p[5])
+    words = {0: "", 1: "One is being built right now", 2: "Two are being built right now", 3: "Three are being built right now"}
+    return words.get(n, f"{n} are being built right now")
+
+
 def card(t, p, wide=False):
     pid, name, img, line, tools, now, link = p
     pic = (f'<img src="{shot(img)}" style="width:100%;height:100%;object-fit:cover;object-position:left top">' if img
@@ -132,7 +137,7 @@ def foot(t):
 
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.png"): old.unlink()
+    for old in list(OUT.glob("*.png")) + list(OUT.glob("*.svg")): old.unlink()
     async with async_playwright() as pw:
         br = await pw.chromium.launch()
         pg = await br.new_page(device_scale_factor=2, viewport={"width": 1100, "height": 1200})
@@ -144,15 +149,50 @@ async def main():
             await render(f"hero-{mode}.png", hero(t))
             await render(f"btn-email-{mode}.png", button(t, "Email me", True), "max-content")
             await render(f"btn-linkedin-{mode}.png", button(t, "LinkedIn", False), "max-content")
-            await render(f"head-built-{mode}.png", head(t, "What I've built", "Two are being built right now"))
+            await render(f"head-built-{mode}.png", head(t, "What I've built", building_note()))
             for p in PROJECTS:
                 await render(f"card-{p[0]}-{mode}.png", card(t, p, wide=p[2] is None), 1000 if p[2] is None else 500)
             await render(f"head-map-{mode}.png", head(t, "What I build with"))
-            await render(f"skills-{mode}.png", skillmap(t))
+            (OUT / f"skills-{mode}.svg").write_text(skillmap_svg.build(t, DATA["projects"], ICONS, LABEL, MONO, WIRE), encoding="utf-8")
             await render(f"foot-{mode}.png", foot(t))
         await br.close()
     (HERE / "_tmp.html").unlink(missing_ok=True)
+    write_readme()
     print("wrote", len(list(OUT.glob("*.png"))), "pictures")
+
+def write_readme():
+    def pic(name, alt, w=None, ext="png"):
+        ww = f' width="{w}"' if w else ""
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/{name}-dark.{ext}">'
+                f'<img src="assets/profile/{name}-light.{ext}" alt="{alt}"{ww}></picture>')
+    link = lambda href, x: f'<a href="{href}">{x}</a>' if href else x
+    alt = lambda p: f'{p[1]}: {p[3]}. {", ".join(LABEL.get(k, k) for k in p[4])}.' + (" Building now." if p[5] else "")
+    with_shot = [p for p in PROJECTS if p[2]]; no_shot = [p for p in PROJECTS if not p[2]]
+    rows = ["<p>\n  " + "\n  ".join(link(p[6], pic(f"card-{p[0]}", alt(p), "49%")) for p in with_shot[i:i + 2]) + "\n</p>"
+            for i in range(0, len(with_shot), 2)]
+    rows += [link(p[6], pic(f"card-{p[0]}", alt(p))) for p in no_shot]
+    md = f"""{pic("hero", f"{' '.join(NAME)}. {' '.join(LINE)}")}
+
+<p>
+  {link("mailto:" + EMAIL, pic("btn-email", "Email me", "150"))}
+  {link("https://www.linkedin.com/in/esther0401/", pic("btn-linkedin", "LinkedIn", "124"))}
+</p>
+
+<p>Hi, I’m Esther. I study software development at UTeM and enjoy making useful things, trying out ideas, and learning as I go.<br>
+我喜欢把日常的小问题变成简单、实用，也有一点自己风格的作品。</p>
+
+{pic("head-built", "What I've built")}
+
+""" + "\n\n".join(rows) + f"""
+
+{pic("head-map", "What I build with")}
+
+{pic("skills", "Animated map joining each project to the tools it uses.", ext="svg")}
+
+{link("mailto:" + EMAIL, pic("foot", EMAIL))}
+"""
+    (ROOT / "README.md").write_text(md, encoding="utf-8")
+
 
 if __name__ == "__main__":
     asyncio.run(main())

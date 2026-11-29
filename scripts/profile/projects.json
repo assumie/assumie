@@ -1,0 +1,103 @@
+{
+  "hero_shots": [
+    "aero-glide-cover",
+    "ecotech-screen-1",
+    "learnquest-cover"
+  ],
+  "projects": [
+    {
+      "id": "ecotech",
+      "name": "EcoTech",
+      "screenshot": "ecotech-screen-1",
+      "line": "Asset maintenance scheduling",
+      "tools": [
+        "python",
+        "flask",
+        "mysql",
+        "html"
+      ],
+      "building_now": true,
+      "link": null
+    },
+    {
+      "id": "classops",
+      "name": "ClassOps",
+      "screenshot": "classops-screen-1",
+      "line": "Live class dashboard",
+      "tools": [
+        "sheets",
+        "pabbly",
+        "calendar"
+      ],
+      "building_now": true,
+      "link": null
+    },
+    {
+      "id": "learnquest",
+      "name": "LearnQuest",
+      "screenshot": "learnquest-cover",
+      "line": "English game for kids",
+      "tools": [
+        "html",
+        "css",
+        "js",
+        "speech"
+      ],
+      "building_now": false,
+      "link": "https://github.com/assumie/learnquest"
+    },
+    {
+      "id": "forma",
+      "name": "Forma Storefront",
+      "screenshot": "forma-screen-1",
+      "line": "Online shop demo in ringgit",
+      "tools": [
+        "html",
+        "css",
+        "js"
+      ],
+      "building_now": false,
+      "link": "https://github.com/assumie/forma-storefront"
+    },
+    {
+      "id": "aero-glide",
+      "name": "Aero Glide",
+      "screenshot": "aero-glide-cover",
+      "line": "3D sneaker you can rotate",
+      "tools": [
+        "three",
+        "webgl",
+        "js",
+        "node"
+      ],
+      "building_now": false,
+      "link": "https://github.com/assumie/aero-glide"
+    },
+    {
+      "id": "exs-pmj",
+      "name": "eXS-PMJ",
+      "screenshot": "exs-pmj-screen-1",
+      "line": "Alumni portal, diploma final-year project",
+      "tools": [
+        "php",
+        "bootstrap",
+        "jquery",
+        "xampp"
+      ],
+      "building_now": false,
+      "link": null
+    },
+    {
+      "id": "iwms",
+      "name": "Intelligent Workflow",
+      "screenshot": null,
+      "line": "Task manager",
+      "tools": [
+        "cpp",
+        "mysql"
+      ],
+      "building_now": false,
+      "link": "https://github.com/assumie/iwms-cpp-mysql"
+    }
+  ]
+}
