@@ -14,6 +14,8 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import skillmap as skillmap_svg
+import cards as cards_svg
+import hero as hero_svg
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -146,12 +148,13 @@ async def main():
             await pg.goto(f.as_uri()); await pg.wait_for_timeout(250)
             await pg.locator("#s").screenshot(path=str(OUT / name), omit_background=True)
         for mode, t in THEMES.items():
-            await render(f"hero-{mode}.png", hero(t))
+            (OUT / f"hero-{mode}.svg").write_text(hero_svg.build(t, NAME, LINE), encoding="utf-8")
             await render(f"btn-email-{mode}.png", button(t, "Email me", True), "max-content")
             await render(f"btn-linkedin-{mode}.png", button(t, "LinkedIn", False), "max-content")
             await render(f"head-built-{mode}.png", head(t, "What I've built", building_note()))
-            for p in PROJECTS:
-                await render(f"card-{p[0]}-{mode}.png", card(t, p, wide=p[2] is None), 1000 if p[2] is None else 500)
+            for i, p in enumerate(DATA["projects"]):
+                (OUT / f"card-{p['id']}-{mode}.svg").write_text(
+                    cards_svg.build(t, p, i, ICONS, MONO, LABEL, wide=not p.get("screenshot")), encoding="utf-8")
             await render(f"head-map-{mode}.png", head(t, "What I build with"))
             (OUT / f"skills-{mode}.svg").write_text(skillmap_svg.build(t, DATA["projects"], ICONS, LABEL, MONO, WIRE), encoding="utf-8")
             await render(f"foot-{mode}.png", foot(t))
@@ -168,10 +171,10 @@ def write_readme():
     link = lambda href, x: f'<a href="{href}">{x}</a>' if href else x
     alt = lambda p: f'{p[1]}: {p[3]}. {", ".join(LABEL.get(k, k) for k in p[4])}.' + (" Building now." if p[5] else "")
     with_shot = [p for p in PROJECTS if p[2]]; no_shot = [p for p in PROJECTS if not p[2]]
-    rows = ["<p>\n  " + "\n  ".join(link(p[6], pic(f"card-{p[0]}", alt(p), "49%")) for p in with_shot[i:i + 2]) + "\n</p>"
+    rows = ["<p>\n  " + "\n  ".join(link(p[6], pic(f"card-{p[0]}", alt(p), "49%", ext="svg")) for p in with_shot[i:i + 2]) + "\n</p>"
             for i in range(0, len(with_shot), 2)]
-    rows += [link(p[6], pic(f"card-{p[0]}", alt(p))) for p in no_shot]
-    md = f"""{pic("hero", f"{' '.join(NAME)}. {' '.join(LINE)}")}
+    rows += [link(p[6], pic(f"card-{p[0]}", alt(p), ext="svg")) for p in no_shot]
+    md = f"""{pic("hero", f"{' '.join(NAME)}. {' '.join(LINE)}", ext="svg")}
 
 <p>
   {link("mailto:" + EMAIL, pic("btn-email", "Email me", "150"))}

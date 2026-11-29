@@ -17,7 +17,12 @@
         "html"
       ],
       "building_now": true,
-      "link": null
+      "link": null,
+      "gallery": [
+        "ecotech-screen-1",
+        "ecotech-screen-2",
+        "ecotech-g1"
+      ]
     },
     {
       "id": "classops",
@@ -30,7 +35,11 @@
         "calendar"
       ],
       "building_now": true,
-      "link": null
+      "link": null,
+      "gallery": [
+        "classops-screen-1",
+        "classops-cover"
+      ]
     },
     {
       "id": "learnquest",
@@ -44,7 +53,12 @@
         "speech"
       ],
       "building_now": false,
-      "link": "https://github.com/assumie/learnquest"
+      "link": "https://github.com/assumie/learnquest",
+      "gallery": [
+        "learnquest-cover",
+        "learnquest-screen-1",
+        "learnquest-screen-2"
+      ]
     },
     {
       "id": "forma",
@@ -57,7 +71,12 @@
         "js"
       ],
       "building_now": false,
-      "link": "https://github.com/assumie/forma-storefront"
+      "link": "https://github.com/assumie/forma-storefront",
+      "gallery": [
+        "forma-screen-1",
+        "forma-screen-2",
+        "forma-g1"
+      ]
     },
     {
       "id": "aero-glide",
@@ -71,7 +90,12 @@
         "node"
       ],
       "building_now": false,
-      "link": "https://github.com/assumie/aero-glide"
+      "link": "https://github.com/assumie/aero-glide",
+      "gallery": [
+        "aero-glide-cover",
+        "aero-glide-screen-1",
+        "aero-glide-screen-2"
+      ]
     },
     {
       "id": "exs-pmj",
@@ -85,7 +109,11 @@
         "xampp"
       ],
       "building_now": false,
-      "link": null
+      "link": null,
+      "gallery": [
+        "exs-pmj-screen-1",
+        "exs-pmj-screen-2"
+      ]
     },
     {
       "id": "iwms",

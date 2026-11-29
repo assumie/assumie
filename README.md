@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.png"><img src="assets/profile/hero-light.png" alt="Esther Lee Qian Hui. Year 3 IT student at UTeM, heading for AI engineering."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg"><img src="assets/profile/hero-light.svg" alt="Esther Lee Qian Hui. Year 3 IT student at UTeM, heading for AI engineering."></picture>
 
 <p>
   <a href="mailto:leeqianhui938@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-email-dark.png"><img src="assets/profile/btn-email-light.png" alt="Email me" width="150"></picture></a>
@@ -11,21 +11,21 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/head-built-dark.png"><img src="assets/profile/head-built-light.png" alt="What I've built"></picture>
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-ecotech-dark.png"><img src="assets/profile/card-ecotech-light.png" alt="EcoTech: Asset maintenance scheduling. Python, Flask, MySQL, HTML. Building now." width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-classops-dark.png"><img src="assets/profile/card-classops-light.png" alt="ClassOps: Live class dashboard. Google Sheets, Pabbly Connect, Google Calendar. Building now." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-ecotech-dark.svg"><img src="assets/profile/card-ecotech-light.svg" alt="EcoTech: Asset maintenance scheduling. Python, Flask, MySQL, HTML. Building now." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-classops-dark.svg"><img src="assets/profile/card-classops-light.svg" alt="ClassOps: Live class dashboard. Google Sheets, Pabbly Connect, Google Calendar. Building now." width="49%"></picture>
 </p>
 
 <p>
-  <a href="https://github.com/assumie/learnquest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-learnquest-dark.png"><img src="assets/profile/card-learnquest-light.png" alt="LearnQuest: English game for kids. HTML, CSS, JavaScript, Web Speech API." width="49%"></picture></a>
-  <a href="https://github.com/assumie/forma-storefront"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-forma-dark.png"><img src="assets/profile/card-forma-light.png" alt="Forma Storefront: Online shop demo in ringgit. HTML, CSS, JavaScript." width="49%"></picture></a>
+  <a href="https://github.com/assumie/learnquest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-learnquest-dark.svg"><img src="assets/profile/card-learnquest-light.svg" alt="LearnQuest: English game for kids. HTML, CSS, JavaScript, Web Speech API." width="49%"></picture></a>
+  <a href="https://github.com/assumie/forma-storefront"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-forma-dark.svg"><img src="assets/profile/card-forma-light.svg" alt="Forma Storefront: Online shop demo in ringgit. HTML, CSS, JavaScript." width="49%"></picture></a>
 </p>
 
 <p>
-  <a href="https://github.com/assumie/aero-glide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-aero-glide-dark.png"><img src="assets/profile/card-aero-glide-light.png" alt="Aero Glide: 3D sneaker you can rotate. Three.js, WebGL, JavaScript, Node.js." width="49%"></picture></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-exs-pmj-dark.png"><img src="assets/profile/card-exs-pmj-light.png" alt="eXS-PMJ: Alumni portal, diploma final-year project. PHP, Bootstrap, jQuery, XAMPP." width="49%"></picture>
+  <a href="https://github.com/assumie/aero-glide"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-aero-glide-dark.svg"><img src="assets/profile/card-aero-glide-light.svg" alt="Aero Glide: 3D sneaker you can rotate. Three.js, WebGL, JavaScript, Node.js." width="49%"></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-exs-pmj-dark.svg"><img src="assets/profile/card-exs-pmj-light.svg" alt="eXS-PMJ: Alumni portal, diploma final-year project. PHP, Bootstrap, jQuery, XAMPP." width="49%"></picture>
 </p>
 
-<a href="https://github.com/assumie/iwms-cpp-mysql"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-iwms-dark.png"><img src="assets/profile/card-iwms-light.png" alt="Intelligent Workflow: Task manager. C++, MySQL."></picture></a>
+<a href="https://github.com/assumie/iwms-cpp-mysql"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/card-iwms-dark.svg"><img src="assets/profile/card-iwms-light.svg" alt="Intelligent Workflow: Task manager. C++, MySQL."></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/head-map-dark.png"><img src="assets/profile/head-map-light.png" alt="What I build with"></picture>
 

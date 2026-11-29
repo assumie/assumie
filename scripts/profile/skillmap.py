@@ -16,7 +16,9 @@ _F = {}
 
 
 def _font(w):
-    if w not in _F: _F[w] = TTFont(HERE / "fonts" / f"geist-sans-latin-{w}-normal.woff")
+    if w not in _F:
+        name = "geist-mono-latin-400-normal.woff" if w == "mono" else f"geist-sans-latin-{w}-normal.woff"
+        _F[w] = TTFont(HERE / "fonts" / name)
     return _F[w]
 
 
