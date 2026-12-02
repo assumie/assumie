@@ -25,6 +25,7 @@ ICONS = json.loads((HERE / "icons.json").read_text())
 NAME = ("Esther Lee", "Qian Hui")
 LINE = ("Year 3 IT degree student.", "I build web apps and automate", "the boring parts.")
 EMAIL = "leeqianhui938@gmail.com"
+RESUME = "assets/Esther-Lee-Resume.pdf"   # the Resume button appears only when this file exists
 
 DATA = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
 # Each project: (id, name, screenshot, one line, tools, building now?, link). Edit projects.json, not this file.
@@ -151,6 +152,7 @@ async def main():
             (OUT / f"hero-{mode}.svg").write_text(hero_svg.build(t, NAME, LINE), encoding="utf-8")
             await render(f"btn-email-{mode}.png", button(t, "Email me", True), "max-content")
             await render(f"btn-linkedin-{mode}.png", button(t, "LinkedIn", False), "max-content")
+            await render(f"btn-resume-{mode}.png", button(t, "Resume (PDF)", False), "max-content")
             await render(f"head-built-{mode}.png", head(t, "What I've built", building_note()))
             for i, p in enumerate(DATA["projects"]):
                 (OUT / f"card-{p['id']}-{mode}.svg").write_text(
@@ -174,11 +176,12 @@ def write_readme():
     rows = ["<p>\n  " + "\n  ".join(link(p[6], pic(f"card-{p[0]}", alt(p), "49%", ext="svg")) for p in with_shot[i:i + 2]) + "\n</p>"
             for i in range(0, len(with_shot), 2)]
     rows += [link(p[6], pic(f"card-{p[0]}", alt(p), ext="svg")) for p in no_shot]
+    resume_btn = ("\n  " + link(RESUME, pic("btn-resume", "Resume (PDF)", "168"))) if (ROOT / RESUME).exists() else ""
     md = f"""{pic("hero", f"{' '.join(NAME)}. {' '.join(LINE)}", ext="svg")}
 
 <p>
   {link("mailto:" + EMAIL, pic("btn-email", "Email me", "150"))}
-  {link("https://www.linkedin.com/in/esther0401/", pic("btn-linkedin", "LinkedIn", "124"))}
+  {link("https://www.linkedin.com/in/esther0401/", pic("btn-linkedin", "LinkedIn", "124"))}{resume_btn}
 </p>
 
 <p>Hi, I’m Esther. I’m studying for a degree in IT and enjoy making useful things, trying out ideas, and learning as I go.<br>

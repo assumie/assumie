@@ -3,6 +3,7 @@
 <p>
   <a href="mailto:leeqianhui938@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-email-dark.png"><img src="assets/profile/btn-email-light.png" alt="Email me" width="150"></picture></a>
   <a href="https://www.linkedin.com/in/esther0401/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-linkedin-dark.png"><img src="assets/profile/btn-linkedin-light.png" alt="LinkedIn" width="124"></picture></a>
+  <a href="assets/Esther-Lee-Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/btn-resume-dark.png"><img src="assets/profile/btn-resume-light.png" alt="Resume (PDF)" width="168"></picture></a>
 </p>
 
 <p>Hi, I’m Esther. I’m studying for a degree in IT and enjoy making useful things, trying out ideas, and learning as I go.<br>
